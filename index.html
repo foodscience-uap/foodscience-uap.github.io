@@ -36,7 +36,7 @@
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;min-width:0}
   .brand img{width:42px;height:42px;border-radius:50%;background:#fff;padding:2px}
   .brand span{font-family:Poppins;font-weight:600;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  @media (max-width:420px){.brand span{font-size:14px;white-space:normal}.brand small{font-size:10.5px}}
+  @media (max-width:420px){.brand span{font-size:13.5px;white-space:normal}.brand b{white-space:nowrap}.brand small{font-size:10.5px}}
   .brand small{display:block;font-weight:500;font-size:11.5px;color:var(--gold);letter-spacing:.02em}
   nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
   nav a{display:block;padding:8px 12px;border-radius:8px;color:#fff;text-decoration:none;font-family:Poppins;font-weight:500;font-size:14px}
@@ -113,7 +113,18 @@
   /* Faculty */
   .faculty{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
   .person{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:12px}
-  .person .head{display:flex;gap:14px;align-items:center}
+  .person .head{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ini name" "ini desig";column-gap:14px;row-gap:4px;align-items:center}
+  .person .head>div:not(.ini){display:contents}
+  .person .head .ini{grid-area:ini}
+  .person .head h3{grid-area:name;align-self:end}
+  .person .head .desig{grid-area:desig;justify-self:start;align-self:start;margin-top:0}
+  @media (max-width:600px){
+    .person{padding:18px 16px}
+    .person .head{grid-template-areas:"name name" "ini desig";row-gap:10px}
+    .person .head h3{white-space:nowrap;font-size:min(17.5px,4.3vw)}
+    .person .head .ini{width:44px;height:44px;font-size:15px}
+    .person .head .desig{align-self:center}
+  }
   .ini{flex:none;width:58px;height:58px;border-radius:50%;background:var(--indigo);color:var(--gold);display:grid;place-items:center;font:700 19px Poppins}
   .person h3{margin:0;font-size:17.5px}
   .desig{display:inline-block;margin-top:4px;background:var(--gold-soft);color:#6B5800;font-weight:600;font-size:13.5px;padding:2px 10px;border-radius:999px}
@@ -162,7 +173,7 @@
   <div class="wrap bar">
     <a class="brand" href="#home">
       <img src="assets/uap-monogram.png" alt="The University of Agriculture, Peshawar monogram">
-      <span>Food Science &amp; Technology<small>The University of Agriculture, Peshawar</small></span>
+      <span><b style="font-weight:600">Food Science &amp; Technology</b><small>The University of Agriculture, Peshawar</small></span>
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav">
