@@ -95,11 +95,17 @@
 
   /* Message */
   .message{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:start;background:var(--gold-soft);border-left:6px solid var(--gold);border-radius:var(--radius);padding:32px}
-  .avatar-lg{width:160px;height:160px;border-radius:50%;background:var(--indigo);color:var(--gold);display:grid;place-items:center;font:700 48px Poppins;margin:0 auto}
+  .avatar-lg{width:170px;height:170px;border-radius:50%;background:var(--indigo);color:var(--gold);display:grid;place-items:center;font:700 48px Poppins;margin:0 auto;position:relative;overflow:hidden;border:4px solid var(--gold)}
+  .avatar-lg::before{content:attr(data-i)}
+  .avatar-lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;background:#fff}
+  .message p{margin:0 0 14px}
+  .sign{margin-top:18px!important;font-weight:600}
+  .sign a{font-family:Poppins;color:var(--indigo);text-decoration:none;font-size:18px}
+  .sign span{display:block;color:var(--muted);font-weight:600;font-size:15px}
   .message h3{margin:0 0 4px}
   .role{color:var(--muted);font-weight:600;margin:0 0 16px}
   .placeholder{border:2px dashed #C9A100;background:#fff;border-radius:10px;padding:16px 18px;color:#6B5800;font-style:italic}
-  @media (max-width:700px){.message{grid-template-columns:1fr;text-align:center;padding:24px}}
+  @media (max-width:700px){.message{grid-template-columns:1fr;padding:24px}.avatar-lg{width:140px;height:140px}.sign{text-align:center}}
 
   /* Programs */
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
@@ -195,6 +201,7 @@
     <nav id="nav">
       <ul>
         <li><a href="#about">About</a></li>
+        <li><a href="#message">Message</a></li>
         <li><a href="#programs">Programs</a></li>
         <li><a href="#faculty">Faculty</a></li>
         <li><a href="#labs">Labs</a></li>
@@ -260,7 +267,23 @@
 </section>
 
 
-<section class="alt" id="programs">
+<section class="alt" id="message">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">From the Chairperson</span><h2>Chairperson's Message</h2></div>
+    <div class="message">
+      <div class="avatar-lg" data-i="MA"><img src="https://mcmsaup.aup.edu.pk/assets/media/pictures/ylvn1bmy_1764325615_8864.jpg" alt="Photo of Prof. Dr. Mohammad Ayub" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+      <div>
+        <p>Welcome to the Department of Food Science and Technology at The University of Agriculture, Peshawar.</p>
+        <p>Food science and technology stands at the heart of some of the most important challenges of our time: ensuring food and nutrition security, protecting public health, reducing food losses and waste, and building sustainable food systems. Our Department is committed to preparing graduates who can meet these challenges with sound scientific knowledge, practical skills and professional integrity.</p>
+        <p>Our dedicated faculty, well-equipped laboratories and food processing hall give students hands-on experience in food chemistry, microbiology, processing, preservation, quality assurance and product development. Through research, industry linkages and outreach, we strive to add value to local agricultural resources and contribute to the socioeconomic development of Khyber Pakhtunkhwa and Pakistan.</p>
+        <p>I invite prospective students, researchers, industry partners and all stakeholders to join us in our mission of advancing food science for a healthier and more prosperous society.</p>
+        <p class="sign"><a href="faculty/mohammad-ayub.html">Prof. Dr. Mohammad Ayub</a><span>Chairperson, Department of Food Science &amp; Technology</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="programs">
   <div class="wrap">
     <div class="sec-head"><span class="kicker">Study with us</span><h2>Academic Programs</h2></div>
     <div class="cards">
@@ -289,7 +312,7 @@
   </div>
 </section>
 
-<section id="faculty">
+<section class="alt" id="faculty">
   <div class="wrap">
     <div class="sec-head"><span class="kicker">Our people</span><h2>Faculty</h2></div>
     <div class="faculty">
@@ -347,7 +370,7 @@
   </div>
 </section>
 
-<section class="alt" id="labs">
+<section id="labs">
   <div class="wrap">
     <div class="sec-head"><span class="kicker">Facilities</span><h2>Laboratories &amp; Processing Hall</h2><p class="note">Three major laboratories and a food processing hall support teaching, practical training, product development and research.</p></div>
     <div class="labs">
@@ -377,29 +400,20 @@
         <span class="lvl">Featured facility</span>
         <h3>Postharvest Lab &amp; Cold Storage Units</h3>
         <p>The lab was established by <a class="ph-pi" href="faculty/majid-suhail-hashmi.html">Prof. Dr. Majid Suhail Hashmi</a> as Principal Investigator, while executing the Higher Education Commission (HEC) funded project NRPU-6301 (2017–2020, PKR 9.2 million). It has two cold storage units and specialised equipment for postharvest research on fruits and vegetables.</p>
-        <div class="chips">
-          <span class="chip">Hypobaric chamber</span>
-          <span class="chip">1-MCP treatment chambers</span>
-          <span class="chip">Ethylene analyser</span>
-          <span class="chip">Firmness testing</span>
-          <span class="chip">Colour measurement</span>
-          <span class="chip">Sugar content</span>
-          <span class="chip">Weight loss</span>
-        </div>
-        <p>The facility was recognised by the Vice Chancellor and the National Agriculture Education Accreditation Council during a site visit in November 2020. By the end of the project, six M.Sc (Hons) students were conducting research there on apple, pear, banana and guava. The lab is a first step towards a dedicated Department of Postharvest Technology.</p>
+        <p>By the end of the project, six M.Sc (Hons) students were conducting research there on apple, pear, banana and guava. The lab is a first step towards a dedicated Department of Postharvest Technology.</p>
       </div>
       <div class="ph-gallery">
         <img src="https://majidsuhail.github.io/images/lab/lab-hypobaric-chamber.jpg" alt="Hypobaric chamber in the Postharvest Lab" loading="lazy" onerror="this.remove()">
         <img src="https://majidsuhail.github.io/images/lab/lab-ethylene.jpg" alt="Ethylene analyser" loading="lazy" onerror="this.remove()">
         <img src="https://majidsuhail.github.io/images/lab/lab-firmness.jpg" alt="Fruit firmness testing" loading="lazy" onerror="this.remove()">
-        <img src="https://majidsuhail.github.io/images/lab/lab-visit.jpg" alt="Accreditation council visit to the lab, November 2020" loading="lazy" onerror="this.remove()">
+        <img src="https://majidsuhail.github.io/images/lab/lab-caliper.jpg" alt="Fruit size measurement" loading="lazy" onerror="this.remove()">
       </div>
     </div>
   </div>
 </section>
 
 
-<section id="contact">
+<section class="alt" id="contact">
   <div class="wrap">
     <div class="sec-head"><span class="kicker">Get in touch</span><h2>Contact Us</h2></div>
     <div class="contact">
