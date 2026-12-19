@@ -7,7 +7,7 @@
 <meta name="description" content="Prof. Dr. Majid Suhail Hashmi, Professor (Tenured), Department of Food Science and Technology, The University of Agriculture, Peshawar.">
 <link rel="icon" href="../assets/uap-monogram.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--indigo:#29166F;--indigo-deep:#1C0E52;--indigo-soft:#EEEBF7;--gold:#F8C400;--gold-soft:#FFF6D1;--ink:#1D1A2B;--muted:#5B5870;--line:#E3E0EE;--bg:#FBFAFE;--radius:14px}
 *{box-sizing:border-box}body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;font-size:17px;line-height:1.65;color:var(--ink);background:var(--bg)}
@@ -67,9 +67,33 @@ footer a{color:var(--gold)}
 .f-name{font-family:Poppins,system-ui,sans-serif;font-weight:600;color:#fff;font-size:15px;line-height:1.45;white-space:nowrap}
 .f-name i{font-style:normal}
 @media (max-width:760px){.f-name{white-space:normal}.f-name span{display:block}.f-name i{display:none}}
+:root{--indigo:#29166f;--indigo-deep:#140a3a;--indigo-soft:#ebe8f6;--gold:#f8c400;--gold-soft:#fff3c4;--ink:#1a1433;--muted:#575270;--line:#e5e2ef;--bg:#fcfbf8;--radius:1.1rem}
+body.ms{font-family:"Inter Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16.5px;line-height:1.7}
+body.ms h2,body.ms h3{font-family:"Fraunces Variable",Georgia,serif;font-weight:600;letter-spacing:-.02em;color:#140a3a}
+body.ms header.top{background:rgba(252,251,248,.92);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line)}
+body.ms .brand{color:#140a3a}body.ms .brand span{font-family:"Fraunces Variable",Georgia,serif;font-weight:650}
+body.ms .brand small{color:#9a7500;font-family:"Inter Variable",sans-serif}
+body.ms .brand img{box-shadow:0 0 0 2px var(--gold)}
+body.ms .back{color:#29166f;border-color:#29166f}
+body.ms .hero{position:relative;background:radial-gradient(60rem 30rem at 85% -10%,rgba(248,196,0,.28),transparent 60%),radial-gradient(40rem 30rem at -10% 110%,rgba(61,42,150,.55),transparent 60%),linear-gradient(135deg,#140a3a,#29166f)}
+body.ms .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#9a7500,#ffd84a,#9a7500)}
+body.ms .tagline{font-family:"Fraunces Variable",Georgia,serif;color:#e2ddf5;font-size:19px}
+body.ms .tag{background:var(--gold-soft);color:#6b5200}body.ms .tag.alt{background:rgba(255,255,255,.12);color:#fff}
+body.ms .dept .d2{color:#d4cfea}
+body.ms .stats{gap:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 1px 2px rgba(29,15,82,.06),0 12px 32px -12px rgba(29,15,82,.18)}
+body.ms .stats div{background:#fff;color:var(--muted);border-radius:0;border-left:1px solid var(--line)}
+body.ms .stats div:first-child{border-left:0}
+body.ms .stats b{font-family:"Fraunces Variable",Georgia,serif;font-weight:650;color:#29166f;font-size:30px}
+@media (max-width:640px){body.ms .stats div:nth-child(3){border-left:0}body.ms .stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+body.ms .box{border-radius:var(--radius);box-shadow:0 1px 2px rgba(29,15,82,.06),0 12px 32px -12px rgba(29,15,82,.18)}
+body.ms .box h2{font-size:22px}body.ms .box h2::before{background:#f8c400}
+body.ms .chip{background:#ebe8f6;color:#1d0f52;font-size:13.5px}
+body.ms .ra b,body.ms .contact dt{color:#29166f}
+body.ms a{color:#3d2a96}body.ms .docbtn{border-color:#29166f;color:#29166f}body.ms .docbtn.main{color:#140a3a}
+body.ms footer{background:#140a3a;color:#9a93c2;border-top:1px solid rgba(255,255,255,.08)}body.ms footer a{color:#c8c2e6}
 </style>
 </head>
-<body>
+<body class="ms">
 <header class="top"><div class="wrap bar">
   <a class="brand" href="../index.html"><img src="../assets/uap-monogram.png" alt="The University of Agriculture, Peshawar monogram"><span><b style="font-weight:600">Food Science &amp; Technology</b><small>The University of Agriculture, Peshawar</small></span></a>
   <a class="back" href="../index.html#faculty" aria-label="Back to Faculty">←<span> Faculty</span></a>
@@ -85,7 +109,7 @@ footer a{color:var(--gold)}
     <div>
       <section class="box"><h2>About</h2><p>Prof. Dr. Majid Suhail Hashmi has over 20 years of experience across university teaching, a government agricultural research institute and the food industry. His research focuses on producing higher-value, longer-lasting and safer food using natural bioactive preservatives and storage technologies, and increasingly uses imaging and artificial intelligence to study postharvest disorders.</p><p>He has supervised 6 PhD and 47 M.Sc. (Hons)/MPhil students to completion.</p></section>
       <section class="box"><h2>Education</h2><ul class="edu"><li><span class="deg">Post Doctorate, Postharvest Science (2023)</span><span class="inst">Cornell University, <span class="ctry">USA</span></span></li><li><span class="deg">PhD Postharvest Technology (2014)</span><span class="inst">Massey University, <span class="ctry">New Zealand</span></span></li><li><span class="deg">M.Sc. (Hons) Food Science &amp; Technology (2005)</span><span class="inst">The University of Agriculture, Peshawar, <span class="ctry">Pakistan</span></span></li><li><span class="deg">B.Sc. (Hons) Food Science &amp; Technology (2003)</span><span class="inst">The University of Agriculture, Peshawar, <span class="ctry">Pakistan</span></span></li></ul></section>
-      <section class="box"><h2>Career</h2><ul class="tl"><li><span class="yr">2026 – present</span><span>Professor (Tenured), Food Science &amp; Technology, The University of Agriculture, Peshawar</span></li><li><span class="yr">2025 – 2026</span><span>Additional Director (Patents &amp; Commercialisation), ORIC, The University of Agriculture, Peshawar</span></li><li><span class="yr">2023</span><span>Visiting Assistant Professor, Postharvest Science, Cornell University, USA (postdoctoral research)</span></li><li><span class="yr">2021 – 2026</span><span>Associate Professor (Tenured), The University of Agriculture, Peshawar</span></li><li><span class="yr">2014 – 2021</span><span>Assistant Professor, The University of Agriculture, Peshawar</span></li><li><span class="yr">2010 – 2014</span><span>Lecturer, The University of Agriculture, Peshawar</span></li><li><span class="yr">2005 – 2010</span><span>Research Officer, Food Technology, Agricultural Research Institute Tarnab, Peshawar</span></li><li><span class="yr">2003 – 2005</span><span>Quality Control, beverage industry (Amrat Beverages International; Pakistan Mineral Water Bottling Plant)</span></li></ul></section>
+      
       <section class="box"><h2>Research Areas</h2><ul class="ra"><li><b>Smarter fruit storage</b><span>Hypobaric treatment, 1-MCP and dynamic controlled atmosphere storage of apple, pear, apricot and strawberry.</span></li><li><b>Natural defences against decay</b><span>Chitosan, aloe vera, thyme and rosemary oils, and calcium coatings to control postharvest diseases.</span></li><li><b>New foods, longer life</b><span>Functional and value-added food products with extended shelf life.</span></li><li><b>Digital tools &amp; AI</b><span>Imaging, artificial intelligence and non-destructive quality assessment of fresh produce.</span></li><li><b>Food safety &amp; food systems</b><span>Food quality, safety and supply-chain losses.</span></li></ul></section>
       <section class="box"><h2>Area of Specialization</h2><ul><li>Sustainable postharvest technology, food preservation and extending storage life of fruits and vegetables</li><li>Postharvest disease management, food quality and eco-friendly methods for reducing postharvest losses</li><li>Food safety, functional foods, sustainable food systems and food product development</li><li>Postgraduate research supervision in Food Science &amp; Technology</li></ul></section>
       <section class="box"><h2>Professional Responsibilities</h2><ul><li>Teaching undergraduate, postgraduate and PhD courses in Food Science &amp; Technology</li><li>Supervising M.Sc. (Hons) and PhD students and leading interdisciplinary research</li><li>Additional Director (Patents &amp; Commercialisation), ORIC (Jan 2025 – Nov 2026): patent submissions rose from 2 to 13 and invention/IP disclosures from 40 to 182 in one year; six university policies finalised, including research ethics and intellectual property</li><li>Subject Expert, consultative workshops on harmonisation of the BS Food Science &amp; Technology curriculum for universities of Khyber Pakhtunkhwa (2026)</li></ul></section>
