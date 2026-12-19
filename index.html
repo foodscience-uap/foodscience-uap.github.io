@@ -31,7 +31,7 @@
   .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 
   /* Header */
-  header.top{position:sticky;top:0;z-index:20;background:var(--indigo);border-bottom:4px solid var(--gold)}
+  header.top{position:sticky;top:0;z-index:20;background:var(--indigo-deep);border-bottom:4px solid var(--gold)}
   .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;min-width:0}
   .brand img{width:42px;height:42px;border-radius:50%;background:#fff;padding:2px}
@@ -44,14 +44,14 @@
   .menu-btn{display:none;background:none;border:2px solid var(--gold);color:var(--gold);border-radius:8px;padding:6px 10px;font:600 14px Poppins;cursor:pointer}
   @media (max-width:900px){
     .menu-btn{display:block}
-    nav{position:absolute;top:68px;left:0;right:0;background:var(--indigo-deep);display:none;border-bottom:4px solid var(--gold)}
+    nav{position:absolute;top:68px;left:0;right:0;background:#2e1a86;display:none;border-bottom:4px solid var(--gold)}
     nav.open{display:block}
     nav ul{flex-direction:column;padding:8px 12px 14px}
     nav a{padding:12px}
   }
 
   /* Hero */
-  .hero{background:radial-gradient(circle at 85% 20%,#3a2690 0,var(--indigo) 45%,var(--indigo-deep) 100%);color:#fff;overflow:hidden}
+  .hero{background:radial-gradient(circle at 85% 15%,#5b46c2 0,#3d2a9e 42%,#2e1a86 100%);color:#fff;overflow:hidden}
   .hero .wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding-top:48px;padding-bottom:52px}
   .eyebrow{display:inline-block;background:var(--gold);color:var(--indigo-deep);font:700 12.5px Poppins;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
   .hero h1{color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:clamp(30px,5vw,50px);font-weight:700;margin:0 0 16px}
