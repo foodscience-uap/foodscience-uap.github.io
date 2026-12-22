@@ -490,9 +490,9 @@ body.adm-lock{overflow:hidden}
   p.addEventListener('click',function(e){if(e.target===p)close()});
   p.querySelector('.adm-x').addEventListener('click',close);
   p.querySelector('.adm-close').addEventListener('click',close);
-  /* M.Sc (Hons) program card opens the advertisement until the deadline */
+  /* M.Sc (Hons) and PhD program cards open the advertisement until the deadline */
   [].forEach.call(document.querySelectorAll('#programs .card h3'),function(h){
-    if(!/M\.?Sc\s*\(Hons\)/i.test(h.textContent))return;
+    if(!/M\.?Sc\s*\(Hons\)|^\s*PhD\b/i.test(h.textContent))return;
     var c=h.closest('.card');c.classList.add('adm-link');c.setAttribute('role','button');c.setAttribute('tabindex','0');
     c.setAttribute('aria-label',h.textContent+': Spring 2027 admissions open, view advertisement');
     var s=document.createElement('span');s.className='adm-tag';s.textContent='Admissions open \u2192';c.appendChild(s);
