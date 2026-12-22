@@ -477,6 +477,12 @@
 body.adm-lock{overflow:hidden}
 .card.adm-link{cursor:pointer;transition:box-shadow .2s,transform .2s}
 .card.adm-link:hover,.card.adm-link:focus-visible{box-shadow:0 10px 28px rgba(41,22,111,.18);transform:translateY(-2px);outline:none}
+.btn .adm-new{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:2px 8px;border-radius:999px;background:#1C0E52;color:#fff;font:700 11px Poppins,system-ui,sans-serif;letter-spacing:.06em;vertical-align:2px}
+.btn .adm-new::before{content:"";width:7px;height:7px;border-radius:50%;background:#F8C400;animation:adm-ping 1.4s ease-out infinite}
+@keyframes adm-ping{0%{box-shadow:0 0 0 0 rgba(248,196,0,.9)}100%{box-shadow:0 0 0 7px rgba(248,196,0,0)}}
+.card.adm-flash{animation:adm-glow 1.2s ease-in-out 2}
+@keyframes adm-glow{50%{box-shadow:0 0 0 4px #F8C400,0 10px 28px rgba(41,22,111,.25)}}
+@media (prefers-reduced-motion:reduce){.btn .adm-new::before,.card.adm-flash{animation:none}}
 .card .adm-tag{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:6px 12px;border-radius:999px;white-space:nowrap;background:#F8C400;color:#1C0E52;font:700 13px Poppins,system-ui,sans-serif}
 </style>
 <script>
@@ -498,6 +504,25 @@ body.adm-lock{overflow:hidden}
     var s=document.createElement('span');s.className='adm-tag';s.textContent='Admissions open \u2192';c.appendChild(s);
     c.addEventListener('click',open);
     c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  });
+  /* Explore Programs: "New" badge, and scroll so the M.Sc (Hons) and PhD cards sit in view */
+  var cards=document.querySelectorAll('#programs .card.adm-link');
+  [].forEach.call(document.querySelectorAll('a.btn[href="#programs"]'),function(b){
+    var n=document.createElement('span');n.className='adm-new';n.textContent='NEW';b.appendChild(n);
+    b.setAttribute('aria-label','Explore Programs: new Spring 2027 M.Sc (Hons) and PhD admissions');
+    if(!cards.length)return;
+    b.addEventListener('click',function(e){
+      e.preventDefault();
+      var hd=document.querySelector('header.top'),off=(hd&&getComputedStyle(hd).position!=='static'?hd.getBoundingClientRect().height:0)+16;
+      var y=cards[0].getBoundingClientRect().top+window.pageYOffset-off;
+      var r=cards[cards.length-1].getBoundingClientRect();
+      var room=window.innerHeight-off, span=r.bottom-cards[0].getBoundingClientRect().top;
+      if(span<room)y-=Math.min(80,(room-span)/2);
+      window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+      if(history.replaceState)history.replaceState(null,'','#programs');
+      [].forEach.call(cards,function(c){c.classList.remove('adm-flash');void c.offsetWidth;c.classList.add('adm-flash')});
+      setTimeout(function(){[].forEach.call(cards,function(c){c.classList.remove('adm-flash')})},2600);
+    });
   });
   try{if(sessionStorage.getItem('adm-pop-s2027'))return}catch(e){}
   setTimeout(open,600);
