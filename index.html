@@ -454,18 +454,20 @@
   document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
 <!-- Admissions pop-up (Spring 2027). Self-contained overlay: remove this block and assets/admissions/ to take it down. Auto-hides after 22 Jan 2027. -->
-<div id="adm-pop" role="dialog" aria-modal="true" aria-labelledby="adm-pop-title" hidden>
+<div id="adm-pop" role="dialog" aria-modal="true" aria-labelledby="adm-pop-title" aria-describedby="adm-pop-status" hidden>
   <div class="adm-box">
     <button type="button" class="adm-x" aria-label="Close">&times;</button>
     <h2 id="adm-pop-title" class="adm-sr">Postgraduate Admissions, Spring Semester 2027: Food Science and Technology MSc (Hons) and PhD</h2>
+    <p id="adm-pop-status" class="adm-status" aria-live="polite"></p>
     <a href="assets/admissions/postgraduate-admissions-spring-2027.jpg" target="_blank" rel="noopener" class="adm-img"><img src="assets/admissions/postgraduate-admissions-spring-2027.jpg" width="1024" height="1536" alt="Postgraduate Admissions, Spring Semester 2027, Food Science and Technology MSc (Hons) and PhD. Minimum test scores: MSc (Hons) 50% GAT (General); PhD 60% GAT (Subject). Online UAT forms available 21 Dec 2026; test form deadline 01 Jan 2027 at the DASAR Office; University Admission Test 09 Jan 2027; online admission forms available 14 Jan 2027; deadline for admission forms and documents 22 Jan 2027. Apply at portal.aup.edu.pk. Phone 091-9221350."></a>
-    <div class="adm-acts"><a class="adm-go" href="https://portal.aup.edu.pk" target="_blank" rel="noopener">Apply Now</a><button type="button" class="adm-close">Close</button></div>
+    <div class="adm-acts"><a class="adm-go" href="https://aup.edu.pk/a/post-graduate-admissions/detail/434" target="_blank" rel="noopener">View Official Notice</a><button type="button" class="adm-close">Close</button></div>
   </div>
 </div>
 <style>
 #adm-pop{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,10,60,.72)}
 #adm-pop[hidden]{display:none}
 #adm-pop .adm-box{position:relative;background:#fff;border-radius:14px;border-top:5px solid #F8C400;box-shadow:0 20px 60px rgba(0,0,0,.4);max-width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+#adm-pop .adm-status{margin:0;padding:12px 56px 12px 16px;background:#F8C400;color:#1C0E52;font-weight:700}
 #adm-pop .adm-img{display:block;overflow:auto;-webkit-overflow-scrolling:touch}
 #adm-pop img{display:block;width:100%;height:auto}
 #adm-pop .adm-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px;border-top:1px solid #E3E0EE}
@@ -483,15 +485,31 @@ body.adm-lock{overflow:hidden}
 .card.adm-flash{animation:adm-glow 1.2s ease-in-out 2}
 @keyframes adm-glow{50%{box-shadow:0 0 0 4px #F8C400,0 10px 28px rgba(41,22,111,.25)}}
 @media (prefers-reduced-motion:reduce){.btn .adm-new::before,.card.adm-flash{animation:none}}
-.card .adm-tag{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:6px 12px;border-radius:999px;white-space:nowrap;background:#F8C400;color:#1C0E52;font:700 13px Poppins,system-ui,sans-serif}
+.card .adm-tag{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:6px 12px;border-radius:999px;background:#F8C400;color:#1C0E52;font:700 13px Poppins,system-ui,sans-serif}
 </style>
 <script>
 (function(){
   var p=document.getElementById('adm-pop');if(!p)return;
-  if(Date.now()>Date.parse('2027-01-22T23:59:59+05:00'))return;
+  var phases=[
+    {until:Date.parse('2027-01-02T00:00:00+05:00'), badge:'Test forms due Jan 1', hero:'JAN 1 DEADLINE',
+      message:'Submit the admission test form and fee receipt to the DASAR office by 1 January 2027.', action:'Apply for Admission Test'},
+    {until:Date.parse('2027-01-09T00:00:00+05:00'), badge:'Admission test Jan 9', hero:'TEST JAN 9',
+      message:'Test form submission has closed. The University Admission Test is on 9 January 2027.'},
+    {until:Date.parse('2027-01-10T00:00:00+05:00'), badge:'Admission test today', hero:'TEST TODAY',
+      message:'The University Admission Test is scheduled for today, 9 January 2027. Admission forms open on 14 January.'},
+    {until:Date.parse('2027-01-14T00:00:00+05:00'), badge:'Admission forms Jan 14', hero:'FORMS JAN 14',
+      message:'Online admission forms open on 14 January 2027. The submission deadline is 22 January.'},
+    {until:Date.parse('2027-01-23T00:00:00+05:00'), badge:'Admission forms due Jan 22', hero:'APPLY BY JAN 22',
+      message:'If you qualified in the test, submit your admission form, required documents and fee receipt to the department by 22 January 2027.', action:'Apply for Admission'}
+  ];
+  var now=Date.now();
+  if(now<Date.parse('2026-12-21T00:00:00+05:00')||now>=phases[phases.length-1].until)return;
+  var status=document.getElementById('adm-pop-status'), action=p.querySelector('.adm-go');
+  var officialNotice=action.href, portal='https://portal.aup.edu.pk';
+  var phase, timer;
   var last=null;
   function key(e){if(e.key==='Escape')close()}
-  function open(){last=document.activeElement;p.hidden=false;document.body.classList.add('adm-lock');document.addEventListener('keydown',key);p.querySelector('.adm-x').focus()}
+  function open(){if(!phase||!p.hidden)return;last=document.activeElement;p.hidden=false;document.body.classList.add('adm-lock');document.addEventListener('keydown',key);p.querySelector('.adm-x').focus()}
   function close(){p.hidden=true;document.body.classList.remove('adm-lock');document.removeEventListener('keydown',key);try{sessionStorage.setItem('adm-pop-s2027','1')}catch(e){}if(last&&last.focus)last.focus()}
   p.addEventListener('click',function(e){if(e.target===p)close()});
   p.querySelector('.adm-x').addEventListener('click',close);
@@ -500,18 +518,18 @@ body.adm-lock{overflow:hidden}
   [].forEach.call(document.querySelectorAll('#programs .card h3'),function(h){
     if(!/M\.?Sc\s*\(Hons\)|^\s*PhD\b/i.test(h.textContent))return;
     var c=h.closest('.card');c.classList.add('adm-link');c.setAttribute('role','button');c.setAttribute('tabindex','0');
-    c.setAttribute('aria-label',h.textContent+': Spring 2027 admissions open, view advertisement');
-    var s=document.createElement('span');s.className='adm-tag';s.textContent='Admissions open \u2192';c.appendChild(s);
+    var s=document.createElement('span');s.className='adm-tag';c.appendChild(s);
     c.addEventListener('click',open);
-    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+    c.addEventListener('keydown',function(e){if(phase&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open()}});
   });
-  /* Explore Programs: "New" badge, and scroll so the M.Sc (Hons) and PhD cards sit in view */
+  /* Explore Programs badge and scroll to the M.Sc (Hons) and PhD cards */
   var cards=document.querySelectorAll('#programs .card.adm-link');
-  [].forEach.call(document.querySelectorAll('a.btn[href="#programs"]'),function(b){
-    var n=document.createElement('span');n.className='adm-new';n.textContent='NEW';b.appendChild(n);
-    b.setAttribute('aria-label','Explore Programs: new Spring 2027 M.Sc (Hons) and PhD admissions');
+  var programLinks=document.querySelectorAll('a.btn[href="#programs"]');
+  programLinks.forEach(function(b){
+    var n=document.createElement('span');n.className='adm-new';n.setAttribute('aria-hidden','true');b.appendChild(n);
     if(!cards.length)return;
     b.addEventListener('click',function(e){
+      if(!phase)return;
       e.preventDefault();
       var hd=document.querySelector('header.top'),off=(hd&&getComputedStyle(hd).position!=='static'?hd.getBoundingClientRect().height:0)+16;
       var y=cards[0].getBoundingClientRect().top+window.pageYOffset-off;
@@ -524,6 +542,40 @@ body.adm-lock{overflow:hidden}
       setTimeout(function(){[].forEach.call(cards,function(c){c.classList.remove('adm-flash')})},2600);
     });
   });
+  function refresh(){
+    clearTimeout(timer);
+    var now=Date.now();
+    phase=phases.find(function(item){return now<item.until});
+    if(!phase){
+      if(!p.hidden)close();
+      cards.forEach(function(card){
+        card.classList.remove('adm-link','adm-flash');
+        card.removeAttribute('role');card.removeAttribute('tabindex');card.removeAttribute('aria-label');
+        card.querySelector('.adm-tag').remove();
+      });
+      programLinks.forEach(function(link){
+        link.removeAttribute('aria-label');link.querySelector('.adm-new').remove();
+      });
+      window.removeEventListener('pageshow',refresh);
+      document.removeEventListener('visibilitychange',refresh);
+      return;
+    }
+    status.textContent=phase.message;
+    action.textContent=phase.action||'View Official Notice';
+    action.href=phase.action?portal:officialNotice;
+    cards.forEach(function(card){
+      card.querySelector('.adm-tag').textContent=phase.badge+' \u2192';
+      card.setAttribute('aria-label',card.querySelector('h3').textContent+': Spring 2027, '+phase.badge+', view notice');
+    });
+    programLinks.forEach(function(link){
+      link.querySelector('.adm-new').textContent=phase.hero;
+      link.setAttribute('aria-label','Explore Programs: Spring 2027 MSc (Hons) and PhD, '+phase.badge);
+    });
+    timer=setTimeout(refresh,phase.until-now);
+  }
+  window.addEventListener('pageshow',refresh);
+  document.addEventListener('visibilitychange',refresh);
+  refresh();
   try{if(sessionStorage.getItem('adm-pop-s2027'))return}catch(e){}
   setTimeout(open,600);
 })();
