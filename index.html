@@ -492,7 +492,7 @@ body.adm-lock{overflow:hidden}
   var p=document.getElementById('adm-pop');if(!p)return;
   var phases=[
     {until:Date.parse('2027-01-02T00:00:00+05:00'), badge:'Test forms due Jan 1', hero:'JAN 1 DEADLINE',
-      message:'Submit the admission test form and fee receipt to the DASAR office by 1 January 2027.', action:'Apply for Admission Test'},
+      message:'Submit the admission test form and fee receipt to the DASAR office by 1 January 2027.', action:'Apply for Admission Test', url:'http://121.52.146.71:8080/Admissions/Advertisement'},
     {until:Date.parse('2027-01-09T00:00:00+05:00'), badge:'Admission test Jan 9', hero:'TEST JAN 9',
       message:'Test form submission has closed. The University Admission Test is on 9 January 2027.'},
     {until:Date.parse('2027-01-10T00:00:00+05:00'), badge:'Admission test today', hero:'TEST TODAY',
@@ -562,7 +562,7 @@ body.adm-lock{overflow:hidden}
     }
     status.textContent=phase.message;
     action.textContent=phase.action||'View Official Notice';
-    action.href=phase.action?portal:officialNotice;
+    action.href=phase.url||(phase.action?portal:officialNotice);
     cards.forEach(function(card){
       card.querySelector('.adm-tag').textContent=phase.badge+' \u2192';
       card.setAttribute('aria-label',card.querySelector('h3').textContent+': Spring 2027, '+phase.badge+', view notice');
