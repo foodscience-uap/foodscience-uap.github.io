@@ -76,9 +76,14 @@
       const textLayer = new TextLayer({ textContentSource: page.streamTextContent(), container: text, viewport });
       const render = page.render({ canvas, viewport, transform: [scale, 0, 0, scale, 0, 0] });
       const [annotations] = await Promise.all([page.getAnnotations(), render.promise, textLayer.render()]);
+      const [a, b, c, d, e, f] = viewport.transform;
       for (const annotation of annotations) {
-        if (annotation.subtype !== "Link" || !/^(https?:\/\/|mailto:)/i.test(annotation.url || "")) continue;
-        const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(annotation.rect);
+        if (annotation.subtype !== "Link" || !annotation.rect || !/^(https?:\/\/|mailto:)/i.test(annotation.url || "")) continue;
+        const [left, bottom, right, top] = annotation.rect;
+        const x1 = a * left + c * bottom + e;
+        const y1 = b * left + d * bottom + f;
+        const x2 = a * right + c * top + e;
+        const y2 = b * right + d * top + f;
         const link = document.createElement("a");
         const destination = new URL(annotation.url);
         link.href = destination.href;
