@@ -8,7 +8,11 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: #fbfafe; color: #1d1a2b; font: 100%/1.5 system-ui, sans-serif; }
     header { background: #29166f; color: #fff; border-bottom: 4px solid #f8c400; padding: 12px 16px; }
-    h1 { font-size: clamp(1.1rem, 4vw, 1.45rem); margin: 0 auto; max-width: 840px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; max-width: 840px; margin: 0 auto; }
+    h1 { font-size: clamp(1.1rem, 4vw, 1.45rem); margin: 0; }
+    .download { display: inline-block; padding: 9px 14px; border-radius: 6px; background: #f8c400; color: #1c0e52; font-weight: 700; text-decoration: none; }
+    .download:hover { text-decoration: underline; }
+    .download:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
     main { padding: 12px 8px; margin: 0 auto; max-width: 856px; }
     #status { margin: 12px 8px; }
     .page { position: relative; margin: 0 0 12px; background: #fff; box-shadow: 0 2px 8px #29166f26; }
@@ -41,7 +45,12 @@
   </style>
 </head>
 <body>
-  <header><h1>Academic CV · Prof. Dr. Majid Suhail Hashmi</h1></header>
+  <header>
+    <div class="toolbar">
+      <h1>Academic CV · Prof. Dr. Majid Suhail Hashmi</h1>
+      <a id="download-cv" class="download" href="./Majid-Suhail-Hashmi-CV.pdf?v=doi-labels" download="Majid-Suhail-Hashmi-CV.pdf">Download PDF</a>
+    </div>
+  </header>
   <main>
     <p id="status" role="status">Loading CV…</p>
     <noscript><p>Enable JavaScript and reload this page to view the CV.</p></noscript>
@@ -51,6 +60,7 @@
     const library = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/";
     const status = document.getElementById("status");
     const pages = document.getElementById("pages");
+    const download = document.getElementById("download-cv");
 
     async function renderPage(pdf, number, TextLayer) {
       const page = await pdf.getPage(number);
@@ -89,7 +99,10 @@
         link.href = destination.href;
         link.target = "_blank";
         link.rel = "noopener";
-        link.setAttribute("aria-label", destination.hostname ? "Open " + destination.hostname : destination.pathname);
+        const label = destination.hostname === "doi.org"
+          ? "Open DOI " + destination.pathname.slice(1)
+          : destination.hostname ? "Open " + destination.hostname : destination.pathname;
+        link.setAttribute("aria-label", label);
         link.style.left = Math.min(x1, x2) / viewport.width * 100 + "%";
         link.style.top = Math.min(y1, y2) / viewport.height * 100 + "%";
         link.style.width = Math.abs(x2 - x1) / viewport.width * 100 + "%";
@@ -101,7 +114,7 @@
     try {
       const [pdfjs, response] = await Promise.all([
         import(library + "pdf.min.mjs"),
-        fetch("./Majid-Suhail-Hashmi-CV.pdf", { cache: "no-cache" })
+        fetch(download.href, { cache: "no-cache" })
       ]);
       if (!response.ok) throw new Error("CV unavailable");
       pdfjs.GlobalWorkerOptions.workerSrc = library + "pdf.worker.min.mjs";
