@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academic CV | Prof. Dr. Majid Suhail Hashmi</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fbfafe; color: #1d1a2b; font: 100%/1.5 system-ui, sans-serif; }
+    header { background: #29166f; color: #fff; border-bottom: 4px solid #f8c400; padding: 12px 16px; }
+    h1 { font-size: clamp(1.1rem, 4vw, 1.45rem); margin: 0 auto; max-width: 840px; }
+    main { padding: 12px 8px; margin: 0 auto; max-width: 856px; }
+    #status { margin: 12px 8px; }
+    .page { position: relative; margin: 0 0 12px; background: #fff; box-shadow: 0 2px 8px #29166f26; }
+    canvas { display: block; width: 100%; height: auto; }
+    .textLayer {
+      --min-font-size: 1;
+      --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      line-height: 1;
+      text-align: initial;
+      text-size-adjust: none;
+      -webkit-text-size-adjust: none;
+    }
+    .textLayer span, .textLayer br {
+      color: transparent;
+      position: absolute;
+      white-space: pre;
+      cursor: text;
+      transform-origin: 0 0;
+    }
+    .textLayer > :not(.markedContent), .textLayer .markedContent span:not(.markedContent) {
+      font-size: calc(var(--text-scale-factor) * var(--font-height, 0px));
+      transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1)) scale(calc(1 / var(--min-font-size)));
+    }
+    .textLayer .markedContent { display: contents; }
+    .page a { position: absolute; z-index: 1; }
+    .page a:focus-visible { outline: 2px solid #29166f; }
+  </style>
+</head>
+<body>
+  <header><h1>Academic CV · Prof. Dr. Majid Suhail Hashmi</h1></header>
+  <main>
+    <p id="status" role="status">Loading CV…</p>
+    <noscript><p>Enable JavaScript and reload this page to view the CV.</p></noscript>
+    <div id="pages"></div>
+  </main>
+  <script type="module">
+    const library = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/";
+    const status = document.getElementById("status");
+    const pages = document.getElementById("pages");
+
+    async function renderPage(pdf, number, TextLayer) {
+      const page = await pdf.getPage(number);
+      const viewport = page.getViewport({ scale: 1 });
+      const article = document.createElement("article");
+      article.className = "page";
+      article.setAttribute("aria-label", "CV page " + number);
+      article.style.aspectRatio = viewport.width + " / " + viewport.height;
+
+      const canvas = document.createElement("canvas");
+      canvas.setAttribute("aria-hidden", "true");
+      const scale = 2;
+      canvas.width = Math.ceil(viewport.width * scale);
+      canvas.height = Math.ceil(viewport.height * scale);
+      const text = document.createElement("div");
+      text.className = "textLayer";
+      article.append(canvas, text);
+      pages.append(article);
+      const sizeText = () => article.style.setProperty("--total-scale-factor", article.clientWidth / viewport.width);
+      sizeText();
+      new ResizeObserver(sizeText).observe(article);
+
+      const textLayer = new TextLayer({ textContentSource: page.streamTextContent(), container: text, viewport });
+      const render = page.render({ canvas, viewport, transform: [scale, 0, 0, scale, 0, 0] });
+      const [annotations] = await Promise.all([page.getAnnotations(), render.promise, textLayer.render()]);
+      for (const annotation of annotations) {
+        if (annotation.subtype !== "Link" || !/^(https?:\/\/|mailto:)/i.test(annotation.url || "")) continue;
+        const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(annotation.rect);
+        const link = document.createElement("a");
+        const destination = new URL(annotation.url);
+        link.href = destination.href;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.setAttribute("aria-label", destination.hostname ? "Open " + destination.hostname : destination.pathname);
+        link.style.left = Math.min(x1, x2) / viewport.width * 100 + "%";
+        link.style.top = Math.min(y1, y2) / viewport.height * 100 + "%";
+        link.style.width = Math.abs(x2 - x1) / viewport.width * 100 + "%";
+        link.style.height = Math.abs(y2 - y1) / viewport.height * 100 + "%";
+        article.append(link);
+      }
+    }
+
+    try {
+      const [pdfjs, response] = await Promise.all([
+        import(library + "pdf.min.mjs"),
+        fetch("./Majid-Suhail-Hashmi-CV.pdf", { cache: "no-cache" })
+      ]);
+      if (!response.ok) throw new Error("CV unavailable");
+      pdfjs.GlobalWorkerOptions.workerSrc = library + "pdf.worker.min.mjs";
+      const pdf = await pdfjs.getDocument({ data: new Uint8Array(await response.arrayBuffer()) }).promise;
+      for (let number = 1; number <= pdf.numPages; number++) {
+        await renderPage(pdf, number, pdfjs.TextLayer);
+        status.hidden = true;
+      }
+    } catch (error) {
+      status.hidden = false;
+      status.textContent = "The CV preview could not load. Please reload this page to try again.";
+      console.error(error);
+    }
+  </script>
+</body>
+</html>
