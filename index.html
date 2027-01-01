@@ -318,7 +318,7 @@
       <a id="adm-notice" href="https://aup.edu.pk/a/post-graduate-admissions/detail/434" target="_blank" rel="noopener" hidden>View Official Notice</a>
       <a href="assets/admissions/postgraduate-admissions-spring-2027.jpg" target="_blank" rel="noopener">View Department Advertisement</a>
     </div>
-    <p class="note">Admission notices, eligibility and schedules are announced on the university's <a href="https://aup.edu.pk" target="_blank" rel="noopener">official website</a> and <a href="http://portal.aup.edu.pk/" target="_blank" rel="noopener">admission portal</a>.</p>
+    <p class="note">Admission notices, eligibility and schedules are announced on the university's <a href="https://aup.edu.pk" target="_blank" rel="noopener">official website</a> and <a href="http://121.52.146.71:8080/Admissions/Advertisement" target="_blank" rel="noopener">admission portal</a>.</p>
   </div>
 </section>
 
@@ -493,7 +493,7 @@
   var now=Date.now();
   if(now<Date.parse('2026-12-21T00:00:00+05:00')||now>=phases[phases.length-1].until)return;
   var status=document.getElementById('adm-status'), action=document.getElementById('adm-action'), fallback=document.getElementById('adm-notice');
-  var officialNotice=action.href, portal='https://portal.aup.edu.pk';
+  var officialNotice=action.href, portal='http://121.52.146.71:8080/Admissions/Advertisement';
   var phase, timer;
   /* Postgraduate program badges link to the official notice. */
   [].forEach.call(document.querySelectorAll('#programs .card h3'),function(h){
