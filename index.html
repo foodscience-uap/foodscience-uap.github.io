@@ -316,7 +316,6 @@
       <p id="adm-status" aria-live="polite"></p>
       <a id="adm-action" href="https://aup.edu.pk/a/post-graduate-admissions/detail/434" target="_blank" rel="noopener">View Official Notice</a>
       <a id="adm-notice" href="https://aup.edu.pk/a/post-graduate-admissions/detail/434" target="_blank" rel="noopener" hidden>View Official Notice</a>
-      <a href="assets/admissions/postgraduate-admissions-spring-2027.jpg" target="_blank" rel="noopener">View Department Advertisement</a>
     </div>
     <p class="note">Admission notices, eligibility and schedules are announced on the university's <a href="https://aup.edu.pk" target="_blank" rel="noopener">official website</a> and <a href="http://121.52.146.71:8080/Admissions/Advertisement" target="_blank" rel="noopener">admission portal</a>.</p>
   </div>
@@ -479,8 +478,8 @@
 (function(){
   var notice=document.getElementById('adm-inline');if(!notice)return;
   var phases=[
-    {until:Date.parse('2027-01-02T00:00:00+05:00'), badge:'Test forms due Jan 1', hero:'JAN 1 DEADLINE',
-      message:'Submit the admission test form and fee receipt to the DASAR office by 1 January 2027.', action:'Apply for Admission Test', url:'http://121.52.146.71:8080/Admissions/Advertisement'},
+    {until:Date.parse('2027-01-05T00:00:00+05:00'), badge:'Test forms due Jan 4', hero:'EXTENDED TO JAN 4',
+      message:'The last date for test forms has been extended to 4 January 2027. Submit the admission test form and fee receipt to the DASAR office by then.', action:'Apply for Admission Test', url:'http://121.52.146.71:8080/Admissions/Advertisement', noticeLabel:'View Extension Notice'},
     {until:Date.parse('2027-01-09T00:00:00+05:00'), badge:'Admission test Jan 9', hero:'TEST JAN 9',
       message:'Test form submission has closed. The University Admission Test is on 9 January 2027.'},
     {until:Date.parse('2027-01-10T00:00:00+05:00'), badge:'Admission test today', hero:'TEST TODAY',
@@ -543,6 +542,7 @@
     action.textContent=phase.action||'View Official Notice';
     action.href=phase.url||(phase.action?portal:officialNotice);
     fallback.hidden=!phase.action;
+    fallback.textContent=phase.noticeLabel||'View Official Notice';
     cards.forEach(function(card){
       card.querySelector('.adm-tag').textContent=phase.badge+' \u2192';
       card.querySelector('.adm-tag').setAttribute('aria-label',card.querySelector('h3').textContent+': Spring 2027, '+phase.badge+', view official notice');
